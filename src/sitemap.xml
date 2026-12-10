@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seherkarton.z-one.dev/</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://seherkarton.z-one.dev/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/hrpe-tri-boje-1125.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/poklopci-prozor-kraft-bijela-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/poklopac-prozor-kraft-1100.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/poklopac-prozor-bijela-1100.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-bijela-otvorena-1000.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-kraft-prozor-1000.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-crna-otvorena-1000.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-bijela-1300.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-crna-1300.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/slanje-crna-prozor-912.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/pregrade-kraft-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/poklon-kraft-1050.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/img/studio/poklopci-pravougaoni-1195.webp</image:loc></image:image>
+    <image:image><image:loc>https://seherkarton.z-one.dev/og-studio.jpg</image:loc></image:image>
+  </url>
 </urlset>

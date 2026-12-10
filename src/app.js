@@ -2,9 +2,9 @@
 
 // Kontakt podaci. Prazna polja se ne prikazuju na stranici.
 // whatsapp: samo cifre s pozivnim brojem zemlje, npr. 38761000000.
-const NEGOCIO = {
+const FIRMA = {
   whatsapp: "",
-  telefono: "",
+  telefon: "",
   email: "",
   messenger: "https://m.me/61587107443221",
 };
@@ -16,73 +16,73 @@ const num = new Intl.NumberFormat("bs", { maximumFractionDigits: 1 });
 
 /* ------------------------------------------------------------ kontakt */
 
-function prepararContacto() {
-  const tel = NEGOCIO.telefono.trim();
-  const wa = NEGOCIO.whatsapp.replace(/\D/g, "");
-  const mail = NEGOCIO.email.trim();
+function pripremiKontakt() {
+  const tel = FIRMA.telefon.trim();
+  const wa = FIRMA.whatsapp.replace(/\D/g, "");
+  const mail = FIRMA.email.trim();
 
   if (wa) {
     const visible = "+" + wa;
-    $("#via-whatsapp").href = `https://wa.me/${wa}`;
-    $('[data-dato="whatsapp"]').textContent = visible;
-    $('[data-requiere="whatsapp"]').hidden = false;
-    $("#enviar-whatsapp").hidden = false;
+    $("#kanal-whatsapp").href = `https://wa.me/${wa}`;
+    $('[data-podatak="whatsapp"]').textContent = visible;
+    $('[data-trazi="whatsapp"]').hidden = false;
+    $("#posalji-whatsapp").hidden = false;
   }
   if (tel) {
-    $("#via-telefono").href = "tel:" + tel.replace(/[^\d+]/g, "");
-    $('[data-dato="telefono"]').textContent = tel;
-    $('[data-requiere="telefono"]').hidden = false;
+    $("#kanal-telefon").href = "tel:" + tel.replace(/[^\d+]/g, "");
+    $('[data-podatak="telefon"]').textContent = tel;
+    $('[data-trazi="telefon"]').hidden = false;
   }
   if (mail) {
-    $("#via-email").href = "mailto:" + mail;
-    $('[data-dato="email"]').textContent = mail;
-    $('[data-requiere="email"]').hidden = false;
+    $("#kanal-email").href = "mailto:" + mail;
+    $('[data-podatak="email"]').textContent = mail;
+    $('[data-trazi="email"]').hidden = false;
   }
 }
 
 /* ------------------------------------------------------------ crtež */
 
-const COLORES = {
-  kraft:  { arriba: "#cfa97f", izq: "#b48c60", der: "#987249", linea: "#6f5134", ventana: "#3b2c1f" },
-  blanco: { arriba: "#f2eee8", izq: "#dcd6cd", der: "#c2bbb0", linea: "#8f887e", ventana: "#4a3a2b" },
-  negro:  { arriba: "#3d3936", izq: "#2e2b29", der: "#242220", linea: "#6a6058", ventana: "#8a6a48" },
+const BOJE_CRTEZA = {
+  kraft:  { vrh: "#cfa97f", lijevo: "#b48c60", desno: "#987249", linija: "#6f5134", prozor: "#3b2c1f" },
+  bijela: { vrh: "#f2eee8", lijevo: "#dcd6cd", desno: "#c2bbb0", linija: "#8f887e", prozor: "#4a3a2b" },
+  crna:   { vrh: "#3d3936", lijevo: "#2e2b29", desno: "#242220", linija: "#6a6058", prozor: "#8a6a48" },
 };
 
 const SVG = "http://www.w3.org/2000/svg";
 const C30 = Math.cos(Math.PI / 6);
 
-function el(nombre, attrs, padre) {
-  const n = document.createElementNS(SVG, nombre);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  if (padre) padre.appendChild(n);
+function el(naziv, atributi, roditelj) {
+  const n = document.createElementNS(SVG, naziv);
+  for (const k in atributi) n.setAttribute(k, atributi[k]);
+  if (roditelj) roditelj.appendChild(n);
   return n;
 }
 
-function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, alto: H }) {
-  const W = 600, Hh = 440, margen = 64;
-  const proy = (x, y, z) => [(x - y) * C30, (x + y) * 0.5 - z];
+function nacrtaj(svg, { vrsta, boja, prozor, pregrade, duzina: L, sirina: A, visina: H }) {
+  const W = 600, Hh = 440, margina = 64;
+  const proj = (x, y, z) => [(x - y) * C30, (x + y) * 0.5 - z];
 
-  const esquinas = [
+  const uglovi = [
     [0, 0, 0], [L, 0, 0], [L, A, 0], [0, A, 0],
     [0, 0, H], [L, 0, H], [L, A, H], [0, A, H],
-  ].map((p) => proy(...p));
-  const xs = esquinas.map((p) => p[0]);
-  const ys = esquinas.map((p) => p[1]);
+  ].map((p) => proj(...p));
+  const xs = uglovi.map((p) => p[0]);
+  const ys = uglovi.map((p) => p[1]);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const k = Math.min((W - margen * 2) / (maxX - minX), (Hh - margen * 2) / (maxY - minY));
+  const k = Math.min((W - margina * 2) / (maxX - minX), (Hh - margina * 2) / (maxY - minY));
   const ox = (W - (maxX - minX) * k) / 2 - minX * k;
   const oy = (Hh - (maxY - minY) * k) / 2 - minY * k;
   const P = (x, y, z) => {
-    const [px, py] = proy(x, y, z);
+    const [px, py] = proj(x, y, z);
     return [+(px * k + ox).toFixed(1), +(py * k + oy).toFixed(1)];
   };
   const pts = (...ps) => ps.map((p) => P(...p).join(",")).join(" ");
 
-  const c = COLORES[color] || COLORES.kraft;
+  const c = BOJE_CRTEZA[boja] || BOJE_CRTEZA.kraft;
   svg.replaceChildren();
   const g = el("g", { "stroke-linejoin": "round" }, svg);
-  const trazo = { stroke: c.linea, "stroke-width": 1.2 };
+  const potez = { stroke: c.linija, "stroke-width": 1.2 };
 
   // sjena na podu
   el("polygon", {
@@ -91,44 +91,44 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
     transform: "translate(10 8)",
   }, g);
 
-  el("polygon", { class: "cara", points: pts([0, A, 0], [L, A, 0], [L, A, H], [0, A, H]), fill: c.izq, ...trazo }, g);
-  el("polygon", { class: "cara", points: pts([L, 0, 0], [L, A, 0], [L, A, H], [L, 0, H]), fill: c.der, ...trazo }, g);
-  el("polygon", { class: "cara", points: pts([0, 0, H], [L, 0, H], [L, A, H], [0, A, H]), fill: c.arriba, ...trazo }, g);
+  el("polygon", { class: "strana", points: pts([0, A, 0], [L, A, 0], [L, A, H], [0, A, H]), fill: c.lijevo, ...potez }, g);
+  el("polygon", { class: "strana", points: pts([L, 0, 0], [L, A, 0], [L, A, H], [L, 0, H]), fill: c.desno, ...potez }, g);
+  el("polygon", { class: "strana", points: pts([0, 0, H], [L, 0, H], [L, A, H], [0, A, H]), fill: c.vrh, ...potez }, g);
 
-  if (tipo === "tapa") {
+  if (vrsta === "poklopac") {
     // donji rub poklopca
     const d = Math.min(H * 0.4, Math.max(H * 0.25, 3));
     el("polyline", {
       points: pts([0, A, H - d], [L, A, H - d], [L, 0, H - d]),
-      fill: "none", stroke: c.linea, "stroke-width": 1.4,
+      fill: "none", stroke: c.linija, "stroke-width": 1.4,
     }, g);
   }
 
-  if (tipo === "envio") {
+  if (vrsta === "slanje") {
     // urez jezička za zatvaranje na prednjoj strani
     const r = Math.min(L * 0.06, H * 0.3, 2.2);
     const [ax, ay] = P(L / 2 - r, A, H);
     const [bx, by] = P(L / 2 + r, A, H);
     const [mx, my] = P(L / 2, A, H - r * 1.3);
-    el("path", { d: `M${ax},${ay} Q${mx},${my} ${bx},${by}`, fill: c.der, stroke: c.linea, "stroke-width": 1.2 }, g);
+    el("path", { d: `M${ax},${ay} Q${mx},${my} ${bx},${by}`, fill: c.desno, stroke: c.linija, "stroke-width": 1.2 }, g);
     // linija preklopa poklopca sa strane
-    el("line", (() => { const [x1, y1] = P(L, 0, H - Math.min(H * 0.18, 1.5)); const [x2, y2] = P(L, A, H - Math.min(H * 0.18, 1.5)); return { x1, y1, x2, y2, stroke: c.linea, "stroke-width": 1, opacity: 0.8 }; })(), g);
+    el("line", (() => { const [x1, y1] = P(L, 0, H - Math.min(H * 0.18, 1.5)); const [x2, y2] = P(L, A, H - Math.min(H * 0.18, 1.5)); return { x1, y1, x2, y2, stroke: c.linija, "stroke-width": 1, opacity: 0.8 }; })(), g);
   }
 
-  if (ventana) {
+  if (prozor) {
     const m = Math.min(L, A) * 0.17;
     el("polygon", {
       points: pts([m, m, H], [L - m, m, H], [L - m, A - m, H], [m, A - m, H]),
-      fill: c.ventana, "fill-opacity": 0.78, stroke: c.linea, "stroke-width": 1,
+      fill: c.prozor, "fill-opacity": 0.78, stroke: c.linija, "stroke-width": 1,
     }, g);
-    if (separadores) {
-      const grupo = el("g", { stroke: "rgba(239,229,215,0.55)", "stroke-width": 1 }, g);
+    if (pregrade) {
+      const grupa = el("g", { stroke: "rgba(239,229,215,0.55)", "stroke-width": 1 }, g);
       for (const f of [1 / 3, 2 / 3]) {
         const x = m + (L - 2 * m) * f, y = m + (A - 2 * m) * f;
         const [x1, y1] = P(x, m, H), [x2, y2] = P(x, A - m, H);
-        el("line", { x1, y1, x2, y2 }, grupo);
+        el("line", { x1, y1, x2, y2 }, grupa);
         const [x3, y3] = P(m, y, H), [x4, y4] = P(L - m, y, H);
-        el("line", { x1: x3, y1: y3, x2: x4, y2: y4 }, grupo);
+        el("line", { x1: x3, y1: y3, x2: x4, y2: y4 }, grupa);
       }
     }
     // odsjaj folije
@@ -140,84 +140,84 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
   }
 
   // kote
-  const cota = (a, b, texto, dx, dy, anchor = "middle") => {
+  const kota = (a, b, tekst, dx, dy, sidro = "middle") => {
     const [x1, y1] = P(...a), [x2, y2] = P(...b);
-    el("line", { class: "cota", x1: x1 + dx * 0.5, y1: y1 + dy * 0.5, x2: x2 + dx * 0.5, y2: y2 + dy * 0.5 }, svg);
-    const t = el("text", { class: "cota-txt", x: (x1 + x2) / 2 + dx, y: (y1 + y2) / 2 + dy + 5, "text-anchor": anchor }, svg);
-    t.textContent = texto;
+    el("line", { class: "kota", x1: x1 + dx * 0.5, y1: y1 + dy * 0.5, x2: x2 + dx * 0.5, y2: y2 + dy * 0.5 }, svg);
+    const t = el("text", { class: "kota-tekst", x: (x1 + x2) / 2 + dx, y: (y1 + y2) / 2 + dy + 5, "text-anchor": sidro }, svg);
+    t.textContent = tekst;
   };
-  cota([0, A, 0], [L, A, 0], `${num.format(L)} cm`, -22, 22);
-  cota([L, A, 0], [L, 0, 0], `${num.format(A)} cm`, 22, 22);
-  cota([L, 0, 0], [L, 0, H], `${num.format(H)} cm`, 18, 0, "start");
+  kota([0, A, 0], [L, A, 0], `${num.format(L)} cm`, -22, 22);
+  kota([L, A, 0], [L, 0, 0], `${num.format(A)} cm`, 22, 22);
+  kota([L, 0, 0], [L, 0, H], `${num.format(H)} cm`, 18, 0, "start");
 }
 
 /* ------------------------------------------------------------ ponuda */
 
-const TIPOS = { tapa: "Kutija s poklopcem", envio: "Kutija za slanje", nose: "Kutija" };
-const TIPOS_MSG = { tapa: "kutija s poklopcem", envio: "kutija za slanje", nose: "još ne znam" };
-const BOJE = { kraft: "kraft", blanco: "bijela", negro: "crna" };
+const VRSTE = { poklopac: "Kutija s poklopcem", slanje: "Kutija za slanje", neznam: "Kutija" };
+const VRSTE_PORUKA = { poklopac: "kutija s poklopcem", slanje: "kutija za slanje", neznam: "još ne znam" };
+const BOJE = { kraft: "kraft", bijela: "bijela", crna: "crna" };
 const komada = (n) => (n % 10 === 1 && n % 100 !== 11 ? "komad" : "komada");
 
-function leer(form) {
-  const f = new FormData(form);
+function procitaj(obrazac) {
+  const f = new FormData(obrazac);
   const n = (k) => parseFloat(String(f.get(k)).replace(",", "."));
   return {
-    tipo: f.get("tipo"),
-    color: f.get("color"),
-    ventana: f.get("ventana") === "on",
-    separadores: f.get("separadores") === "on",
-    largo: n("largo"),
-    ancho: n("ancho"),
-    alto: n("alto"),
-    cantidad: Math.round(n("cantidad")),
-    contenido: String(f.get("contenido") || "").trim(),
+    vrsta: f.get("vrsta"),
+    boja: f.get("boja"),
+    prozor: f.get("prozor") === "on",
+    pregrade: f.get("pregrade") === "on",
+    duzina: n("duzina"),
+    sirina: n("sirina"),
+    visina: n("visina"),
+    kolicina: Math.round(n("kolicina")),
+    sadrzaj: String(f.get("sadrzaj") || "").trim(),
   };
 }
 
-function validar(form, d) {
-  const errores = [];
-  for (const k of ["largo", "ancho", "alto"]) {
+function provjeri(obrazac, d) {
+  const greske = [];
+  for (const k of ["duzina", "sirina", "visina"]) {
     const ok = Number.isFinite(d[k]) && d[k] >= 1 && d[k] <= 200;
-    form.elements[k].setAttribute("aria-invalid", ok ? "false" : "true");
-    if (!ok) errores.push(k);
+    obrazac.elements[k].setAttribute("aria-invalid", ok ? "false" : "true");
+    if (!ok) greske.push(k);
   }
-  const okCant = Number.isFinite(d.cantidad) && d.cantidad >= 1;
-  form.elements.cantidad.setAttribute("aria-invalid", okCant ? "false" : "true");
+  const okKol = Number.isFinite(d.kolicina) && d.kolicina >= 1;
+  obrazac.elements.kolicina.setAttribute("aria-invalid", okKol ? "false" : "true");
 
-  if (errores.length) return "Mjere upišite u centimetrima, od 1 do 200.";
-  if (!okCant) return "Upišite koliko kutija trebate, najmanje jednu.";
+  if (greske.length) return "Mjere upišite u centimetrima, od 1 do 200.";
+  if (!okKol) return "Upišite koliko kutija trebate, najmanje jednu.";
   return "";
 }
 
-function extras(d) {
-  const partes = [];
-  if (d.ventana) partes.push("prozorom");
-  if (d.separadores) partes.push("pregradama");
-  return partes.length ? "s " + partes.join(" i ") : "bez prozora";
+function dodaci(d) {
+  const dijelovi = [];
+  if (d.prozor) dijelovi.push("prozorom");
+  if (d.pregrade) dijelovi.push("pregradama");
+  return dijelovi.length ? "s " + dijelovi.join(" i ") : "bez prozora";
 }
 
-function mensaje(d) {
-  const lineas = [
+function poruka(d) {
+  const redovi = [
     "Pozdrav, Šeher Karton. Zanima me ponuda za ovu kutiju:",
-    `Vrsta: ${TIPOS_MSG[d.tipo]}`,
-    `Unutrašnje mjere: ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`,
-    `Boja: ${BOJE[d.color]}`,
-    `Prozor: ${d.ventana ? "da" : "ne"}`,
-    `Pregrade: ${d.separadores ? "da" : "ne"}`,
-    `Količina: ${d.cantidad} ${komada(d.cantidad)}`,
+    `Vrsta: ${VRSTE_PORUKA[d.vrsta]}`,
+    `Unutrašnje mjere: ${num.format(d.duzina)} × ${num.format(d.sirina)} × ${num.format(d.visina)} cm`,
+    `Boja: ${BOJE[d.boja]}`,
+    `Prozor: ${d.prozor ? "da" : "ne"}`,
+    `Pregrade: ${d.pregrade ? "da" : "ne"}`,
+    `Količina: ${d.kolicina} ${komada(d.kolicina)}`,
   ];
-  if (d.contenido) lineas.push(`Sadržaj: ${d.contenido}`);
-  lineas.push("Hvala.");
-  return lineas.join("\n");
+  if (d.sadrzaj) redovi.push(`Sadržaj: ${d.sadrzaj}`);
+  redovi.push("Hvala.");
+  return redovi.join("\n");
 }
 
-async function copiar(texto) {
+async function kopiraj(tekst) {
   try {
-    await navigator.clipboard.writeText(texto);
+    await navigator.clipboard.writeText(tekst);
     return true;
   } catch {
     const ta = document.createElement("textarea");
-    ta.value = texto;
+    ta.value = tekst;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.opacity = "0";
@@ -230,81 +230,81 @@ async function copiar(texto) {
   }
 }
 
-function prepararPresupuesto() {
-  const form = $("#form-caja");
-  const svg = $("#caja-iso");
-  if (!form || !svg) return;
+function pripremiPonudu() {
+  const obrazac = $("#obrazac-kutija");
+  const svg = $("#kutija-iso");
+  if (!obrazac || !svg) return;
 
-  const error = $("#caja-error");
-  const estado = $("#estado");
-  const wa = $("#enviar-whatsapp");
-  const ms = $("#enviar-messenger");
-  let actual = null;
+  const greska = $("#kutija-greska");
+  const status = $("#status");
+  const wa = $("#posalji-whatsapp");
+  const ms = $("#posalji-messenger");
+  let trenutna = null;
 
-  const actualizar = () => {
-    const d = leer(form);
-    const fallo = validar(form, d);
-    error.hidden = !fallo;
-    error.textContent = fallo;
-    [wa, ms].forEach((b) => b.setAttribute("aria-disabled", fallo ? "true" : "false"));
-    if (fallo) { actual = null; return; }
+  const osvjezi = () => {
+    const d = procitaj(obrazac);
+    const problem = provjeri(obrazac, d);
+    greska.hidden = !problem;
+    greska.textContent = problem;
+    [wa, ms].forEach((b) => b.setAttribute("aria-disabled", problem ? "true" : "false"));
+    if (problem) { trenutna = null; return; }
 
-    actual = d;
-    dibujar(svg, d);
-    $("#resumen-caja").textContent =
-      `${TIPOS[d.tipo]}, ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`;
-    const boja = BOJE[d.color].charAt(0).toUpperCase() + BOJE[d.color].slice(1);
-    $("#resumen-nota").textContent = `${boja}, ${extras(d)}. ${d.cantidad} ${komada(d.cantidad)}.`;
+    trenutna = d;
+    nacrtaj(svg, d);
+    $("#sazetak-kutija").textContent =
+      `${VRSTE[d.vrsta]}, ${num.format(d.duzina)} × ${num.format(d.sirina)} × ${num.format(d.visina)} cm`;
+    const boja = BOJE[d.boja].charAt(0).toUpperCase() + BOJE[d.boja].slice(1);
+    $("#sazetak-napomena").textContent = `${boja}, ${dodaci(d)}. ${d.kolicina} ${komada(d.kolicina)}.`;
 
-    const wad = NEGOCIO.whatsapp.replace(/\D/g, "");
-    if (wad) wa.href = `https://wa.me/${wad}?text=${encodeURIComponent(mensaje(d))}`;
-    estado.textContent = "";
+    const wad = FIRMA.whatsapp.replace(/\D/g, "");
+    if (wad) wa.href = `https://wa.me/${wad}?text=${encodeURIComponent(poruka(d))}`;
+    status.textContent = "";
   };
 
-  form.addEventListener("input", actualizar);
-  form.addEventListener("change", actualizar);
-  form.addEventListener("submit", (e) => e.preventDefault());
+  obrazac.addEventListener("input", osvjezi);
+  obrazac.addEventListener("change", osvjezi);
+  obrazac.addEventListener("submit", (e) => e.preventDefault());
 
-  const bloquear = (e) => {
-    if (!actual) {
+  const blokiraj = (e) => {
+    if (!trenutna) {
       e.preventDefault();
-      error.hidden = false;
-      form.querySelector('[aria-invalid="true"]')?.focus();
+      greska.hidden = false;
+      obrazac.querySelector('[aria-invalid="true"]')?.focus();
       return true;
     }
     return false;
   };
 
-  wa.addEventListener("click", (e) => { bloquear(e); });
+  wa.addEventListener("click", (e) => { blokiraj(e); });
 
   ms.addEventListener("click", async (e) => {
-    if (bloquear(e)) return;
-    const ok = await copiar(mensaje(actual));
-    estado.textContent = ok
+    if (blokiraj(e)) return;
+    const ok = await kopiraj(poruka(trenutna));
+    status.textContent = ok
       ? "Poruka je kopirana. Zalijepite je u Messenger chat koji se upravo otvorio."
       : "Poruka se nije mogla kopirati. Kliknite Kopiraj poruku ili nam mjere napišite u chatu.";
   });
 
-  $("#copiar").addEventListener("click", async () => {
-    if (!actual) { error.hidden = false; return; }
-    const ok = await copiar(mensaje(actual));
-    estado.textContent = ok ? "Poruka je kopirana." : "Vaš preglednik ne dozvoljava kopiranje. Označite sažetak i kopirajte ga ručno.";
+  $("#kopiraj").addEventListener("click", async () => {
+    if (!trenutna) { greska.hidden = false; return; }
+    const ok = await kopiraj(poruka(trenutna));
+    status.textContent = ok ? "Poruka je kopirana." : "Vaš preglednik ne dozvoljava kopiranje. Označite sažetak i kopirajte ga ručno.";
   });
 
-  actualizar();
+  osvjezi();
 }
 
 /* ------------------------------------------------------------ zaglavlje */
 
-function prepararCabecera() {
-  const top = $("#top");
-  const marcar = () => top.classList.toggle("is-scrolled", window.scrollY > 8);
-  marcar();
-  window.addEventListener("scroll", marcar, { passive: true });
+function pripremiZaglavlje() {
+  const vrh = $("#vrh");
+  const oznaci = () => vrh.classList.toggle("skrolano", window.scrollY > 8);
+  oznaci();
+  window.addEventListener("scroll", oznaci, { passive: true });
 }
 
-prepararContacto();
-prepararPresupuesto();
-prepararCabecera();
-const anio = $("#anio");
-if (anio) anio.textContent = String(new Date().getFullYear());
+pripremiKontakt();
+pripremiPonudu();
+pripremiZaglavlje();
+const godina = $("#godina");
+if (godina) godina.textContent = String(new Date().getFullYear());
