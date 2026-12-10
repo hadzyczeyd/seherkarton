@@ -690,3 +690,6 @@ legend { padding: 0; margin-bottom: 0.85rem; font-size: 0.95rem; color: var(--pe
 .o-nama, .kontakt, .podnozje {
   background: linear-gradient(var(--nit), var(--nit)) no-repeat top center / calc(100% - 2 * var(--margina)) 1px;
 }
+
+/* riječi s crticom da se ne lome */
+.bez-loma { white-space: nowrap; }

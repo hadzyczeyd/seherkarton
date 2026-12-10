@@ -10,7 +10,7 @@ Statična web stranica Šeher Kartona (Novi Šeher, Bosna i Hercegovina), objavl
 
 ## Kontakt podaci
 
-Nalaze se u `src/app.js`, u objektu `FIRMA`. WhatsApp, telefon i e-mail su prazni i ne prikazuju se. Kad se upiše `whatsapp`, pojavljuju se dugme «Pošalji na WhatsApp» (s gotovom porukom) i red u odjeljku Kontakt.
+E-mail `seherkarton@gmail.com` i Messenger. U `src/app.js` (objekat `FIRMA`) koriste se za dugme «Pošalji e-mailom», koje otvara e-mail s gotovom porukom. Ista adresa je upisana i u `src/index.html` (kontakt, podnožje, JSON-LD) i u `src/llms.txt`. WhatsApp i telefon se ne koriste.
 
 ## Pretraživači i AI asistenti
 

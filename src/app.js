@@ -1,11 +1,8 @@
 /* Šeher Karton: zahtjev za ponudu s crtežom kutije */
 
-// Kontakt podaci. Prazna polja se ne prikazuju na stranici.
-// whatsapp: samo cifre s pozivnim brojem zemlje, npr. 38761000000.
+// Kontakt podaci
 const FIRMA = {
-  whatsapp: "",
-  telefon: "",
-  email: "",
+  email: "seherkarton@gmail.com",
   messenger: "https://m.me/61587107443221",
 };
 
@@ -13,32 +10,6 @@ document.documentElement.classList.add("js");
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const num = new Intl.NumberFormat("bs", { maximumFractionDigits: 1 });
-
-/* ------------------------------------------------------------ kontakt */
-
-function pripremiKontakt() {
-  const tel = FIRMA.telefon.trim();
-  const wa = FIRMA.whatsapp.replace(/\D/g, "");
-  const mail = FIRMA.email.trim();
-
-  if (wa) {
-    const visible = "+" + wa;
-    $("#kanal-whatsapp").href = `https://wa.me/${wa}`;
-    $('[data-podatak="whatsapp"]').textContent = visible;
-    $('[data-trazi="whatsapp"]').hidden = false;
-    $("#posalji-whatsapp").hidden = false;
-  }
-  if (tel) {
-    $("#kanal-telefon").href = "tel:" + tel.replace(/[^\d+]/g, "");
-    $('[data-podatak="telefon"]').textContent = tel;
-    $('[data-trazi="telefon"]').hidden = false;
-  }
-  if (mail) {
-    $("#kanal-email").href = "mailto:" + mail;
-    $('[data-podatak="email"]').textContent = mail;
-    $('[data-trazi="email"]').hidden = false;
-  }
-}
 
 /* ------------------------------------------------------------ crtež */
 
@@ -237,7 +208,7 @@ function pripremiPonudu() {
 
   const greska = $("#kutija-greska");
   const status = $("#status");
-  const wa = $("#posalji-whatsapp");
+  const em = $("#posalji-email");
   const ms = $("#posalji-messenger");
   let trenutna = null;
 
@@ -246,7 +217,7 @@ function pripremiPonudu() {
     const problem = provjeri(obrazac, d);
     greska.hidden = !problem;
     greska.textContent = problem;
-    [wa, ms].forEach((b) => b.setAttribute("aria-disabled", problem ? "true" : "false"));
+    [em, ms].forEach((b) => b.setAttribute("aria-disabled", problem ? "true" : "false"));
     if (problem) { trenutna = null; return; }
 
     trenutna = d;
@@ -256,8 +227,7 @@ function pripremiPonudu() {
     const boja = BOJE[d.boja].charAt(0).toUpperCase() + BOJE[d.boja].slice(1);
     $("#sazetak-napomena").textContent = `${boja}, ${dodaci(d)}. ${d.kolicina} ${komada(d.kolicina)}.`;
 
-    const wad = FIRMA.whatsapp.replace(/\D/g, "");
-    if (wad) wa.href = `https://wa.me/${wad}?text=${encodeURIComponent(poruka(d))}`;
+    em.href = `mailto:${FIRMA.email}?subject=${encodeURIComponent("Upit za ponudu: " + VRSTE[d.vrsta].toLowerCase())}&body=${encodeURIComponent(poruka(d))}`;
     status.textContent = "";
   };
 
@@ -275,7 +245,7 @@ function pripremiPonudu() {
     return false;
   };
 
-  wa.addEventListener("click", (e) => { blokiraj(e); });
+  em.addEventListener("click", (e) => { blokiraj(e); });
 
   ms.addEventListener("click", async (e) => {
     if (blokiraj(e)) return;
@@ -303,7 +273,6 @@ function pripremiZaglavlje() {
   window.addEventListener("scroll", oznaci, { passive: true });
 }
 
-pripremiKontakt();
 pripremiPonudu();
 pripremiZaglavlje();
 const godina = $("#godina");

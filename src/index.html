@@ -84,16 +84,28 @@
     "latitude": 44.517,
     "longitude": 18.033
    },
-   "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer service",
-    "url": "https://m.me/61587107443221",
-    "availableLanguage": [
-     "bs",
-     "hr",
-     "sr"
-    ]
-   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "url": "https://m.me/61587107443221",
+     "availableLanguage": [
+      "bs",
+      "hr",
+      "sr"
+     ]
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "email": "seherkarton@gmail.com",
+     "availableLanguage": [
+      "bs",
+      "hr",
+      "sr"
+     ]
+    }
+   ],
    "sameAs": [
     "https://www.facebook.com/people/%C5%A0eher-Karton/61587107443221/"
    ],
@@ -186,7 +198,8 @@
       }
      }
     ]
-   }
+   },
+   "email": "seherkarton@gmail.com"
   },
   {
    "@type": "WebSite",
@@ -277,7 +290,7 @@
      "name": "Kako naručiti kutije po mjeri?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Izmjerite unutrašnju dužinu, širinu i visinu u centimetrima i odlučite koliko komada trebate. Pošaljite nam to porukom na Facebook Messenger ili preko obrasca na ovoj stranici, a mi odgovaramo s cijenom."
+      "text": "Izmjerite unutrašnju dužinu, širinu i visinu u centimetrima i odlučite koliko komada trebate. Pošaljite nam to porukom na Facebook Messenger, e-mailom na seherkarton@gmail.com ili preko obrasca na ovoj stranici, a mi odgovaramo s cijenom."
      }
     },
     {
@@ -490,12 +503,12 @@
           <p class="sazetak__napomena" id="sazetak-napomena">Kraft, s prozorom. 50 komada.</p>
         </div>
         <div class="ponuda__posalji">
-          <a class="dugme dugme--bakar" id="posalji-whatsapp" href="#" target="_blank" rel="noopener" hidden>Pošalji na WhatsApp</a>
           <a class="dugme dugme--bakar" id="posalji-messenger" href="https://m.me/61587107443221" target="_blank" rel="noopener">Pošalji na Messenger</a>
+          <a class="dugme dugme--obrub" id="posalji-email" href="mailto:seherkarton@gmail.com?subject=Upit%20za%20ponudu">Pošalji e-mailom</a>
           <button class="dugme dugme--obrub" id="kopiraj" type="button">Kopiraj poruku</button>
         </div>
         <p class="ponuda__status" id="status" role="status"></p>
-        <p class="ponuda__napomena">Kad kliknete Pošalji na Messenger, poruka se kopira, pa je samo zalijepite u chat. Odgovaramo s cijenom za vašu količinu.</p>
+        <p class="ponuda__napomena">Kad kliknete Pošalji na Messenger, poruka se kopira, pa je samo zalijepite u chat. Pošalji e-mailom otvara gotovu poruku za seherkarton@gmail.com. Odgovaramo s cijenom za vašu količinu.</p>
       </div>
     </section>
 
@@ -546,7 +559,7 @@
         </div>
         <div>
           <dt>Kako naručiti kutije po mjeri?</dt>
-          <dd>Izmjerite unutrašnju dužinu, širinu i visinu u centimetrima i odlučite koliko komada trebate. Pošaljite nam to porukom na Facebook Messenger ili preko obrasca na ovoj stranici, a mi odgovaramo s cijenom.</dd>
+          <dd>Izmjerite unutrašnju dužinu, širinu i visinu u centimetrima i odlučite koliko komada trebate. Pošaljite nam to porukom na Facebook Messenger, e-mailom na seherkarton@gmail.com ili preko obrasca na ovoj stranici, a mi odgovaramo s cijenom.</dd>
         </div>
         <div>
           <dt>Gdje se nalazi Šeher Karton?</dt>
@@ -557,14 +570,8 @@
 
     <section class="kontakt" id="kontakt" aria-labelledby="kontakt-naslov">
       <h2 id="kontakt-naslov" class="kontakt__naslov">Šta trebate upakovati?</h2>
-      <p class="kontakt__uvod">Narudžbe primamo porukom. Pošaljite nam mjere i količinu, a mi pripremamo ponudu.</p>
+      <p class="kontakt__uvod">Narudžbe primamo porukom na Messenger ili <span class="bez-loma">e-mailom</span>. Pošaljite nam mjere i količinu, a mi pripremamo ponudu.</p>
       <ul class="kontakt__kanali">
-        <li data-trazi="whatsapp" hidden>
-          <a class="kanal" id="kanal-whatsapp" href="#" target="_blank" rel="noopener">
-            <span class="kanal__naziv">WhatsApp</span>
-            <span class="kanal__podatak" data-podatak="whatsapp"></span>
-          </a>
-        </li>
         <li>
           <a class="kanal" href="https://m.me/61587107443221" target="_blank" rel="noopener">
             <span class="kanal__naziv">Messenger</span>
@@ -577,16 +584,10 @@
             <span class="kanal__podatak">Novosti i nove dimenzije</span>
           </a>
         </li>
-        <li data-trazi="telefon" hidden>
-          <a class="kanal" id="kanal-telefon" href="#">
-            <span class="kanal__naziv">Telefon</span>
-            <span class="kanal__podatak" data-podatak="telefon"></span>
-          </a>
-        </li>
-        <li data-trazi="email" hidden>
-          <a class="kanal" id="kanal-email" href="#">
+        <li>
+          <a class="kanal" href="mailto:seherkarton@gmail.com">
             <span class="kanal__naziv">E-mail</span>
-            <span class="kanal__podatak" data-podatak="email"></span>
+            <span class="kanal__podatak">seherkarton@gmail.com</span>
           </a>
         </li>
       </ul>
@@ -602,6 +603,7 @@
     <ul class="podnozje__veze">
       <li><a href="https://www.facebook.com/people/%C5%A0eher-Karton/61587107443221/" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://m.me/61587107443221" target="_blank" rel="noopener">Messenger</a></li>
+      <li><a href="mailto:seherkarton@gmail.com">E-mail</a></li>
       <li><a href="#ponuda">Zatražite ponudu</a></li>
       <li><a href="#pitanja">Česta pitanja</a></li>
     </ul>
