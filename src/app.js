@@ -1,7 +1,7 @@
-/* Šeher Karton: presupuesto con dibujo de la caja */
+/* Šeher Karton: zahtjev za ponudu s crtežom kutije */
 
-// Datos de contacto. Los campos vacíos no se muestran en la web.
-// whatsapp: solo dígitos con prefijo de país, por ejemplo 38761000000.
+// Kontakt podaci. Prazna polja se ne prikazuju na stranici.
+// whatsapp: samo cifre s pozivnim brojem zemlje, npr. 38761000000.
 const NEGOCIO = {
   whatsapp: "",
   telefono: "",
@@ -12,9 +12,9 @@ const NEGOCIO = {
 document.documentElement.classList.add("js");
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const num = new Intl.NumberFormat("es", { maximumFractionDigits: 1 });
+const num = new Intl.NumberFormat("bs", { maximumFractionDigits: 1 });
 
-/* ------------------------------------------------------------ contacto */
+/* ------------------------------------------------------------ kontakt */
 
 function prepararContacto() {
   const tel = NEGOCIO.telefono.trim();
@@ -40,7 +40,7 @@ function prepararContacto() {
   }
 }
 
-/* ------------------------------------------------------------ dibujo */
+/* ------------------------------------------------------------ crtež */
 
 const COLORES = {
   kraft:  { arriba: "#cfa97f", izq: "#b48c60", der: "#987249", linea: "#6f5134", ventana: "#3b2c1f" },
@@ -84,7 +84,7 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
   const g = el("g", { "stroke-linejoin": "round" }, svg);
   const trazo = { stroke: c.linea, "stroke-width": 1.2 };
 
-  // sombra en el suelo
+  // sjena na podu
   el("polygon", {
     points: pts([0, 0, 0], [L, 0, 0], [L, A, 0], [0, A, 0]),
     fill: "rgba(0,0,0,0.35)",
@@ -96,7 +96,7 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
   el("polygon", { class: "cara", points: pts([0, 0, H], [L, 0, H], [L, A, H], [0, A, H]), fill: c.arriba, ...trazo }, g);
 
   if (tipo === "tapa") {
-    // borde inferior de la tapa
+    // donji rub poklopca
     const d = Math.min(H * 0.4, Math.max(H * 0.25, 3));
     el("polyline", {
       points: pts([0, A, H - d], [L, A, H - d], [L, 0, H - d]),
@@ -105,13 +105,13 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
   }
 
   if (tipo === "envio") {
-    // muesca de la pestaña de cierre en el frente
+    // urez jezička za zatvaranje na prednjoj strani
     const r = Math.min(L * 0.06, H * 0.3, 2.2);
     const [ax, ay] = P(L / 2 - r, A, H);
     const [bx, by] = P(L / 2 + r, A, H);
     const [mx, my] = P(L / 2, A, H - r * 1.3);
     el("path", { d: `M${ax},${ay} Q${mx},${my} ${bx},${by}`, fill: c.der, stroke: c.linea, "stroke-width": 1.2 }, g);
-    // línea de la solapa de la tapa en el lateral
+    // linija preklopa poklopca sa strane
     el("line", (() => { const [x1, y1] = P(L, 0, H - Math.min(H * 0.18, 1.5)); const [x2, y2] = P(L, A, H - Math.min(H * 0.18, 1.5)); return { x1, y1, x2, y2, stroke: c.linea, "stroke-width": 1, opacity: 0.8 }; })(), g);
   }
 
@@ -131,7 +131,7 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
         el("line", { x1: x3, y1: y3, x2: x4, y2: y4 }, grupo);
       }
     }
-    // reflejo del plástico
+    // odsjaj folije
     const [r1x, r1y] = P(m + (L - 2 * m) * 0.15, m, H);
     const [r2x, r2y] = P(m, m + (A - 2 * m) * 0.15, H);
     const [r3x, r3y] = P(m + (L - 2 * m) * 0.45, m, H);
@@ -139,7 +139,7 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
     el("polygon", { points: `${r1x},${r1y} ${r3x},${r3y} ${r4x},${r4y} ${r2x},${r2y}`, fill: "rgba(255,255,255,0.12)" }, g);
   }
 
-  // cotas
+  // kote
   const cota = (a, b, texto, dx, dy, anchor = "middle") => {
     const [x1, y1] = P(...a), [x2, y2] = P(...b);
     el("line", { class: "cota", x1: x1 + dx * 0.5, y1: y1 + dy * 0.5, x2: x2 + dx * 0.5, y2: y2 + dy * 0.5 }, svg);
@@ -151,10 +151,12 @@ function dibujar(svg, { tipo, color, ventana, separadores, largo: L, ancho: A, a
   cota([L, 0, 0], [L, 0, H], `${num.format(H)} cm`, 18, 0, "start");
 }
 
-/* ------------------------------------------------------------ presupuesto */
+/* ------------------------------------------------------------ ponuda */
 
-const TIPOS = { tapa: "Caja con tapa", envio: "Caja de envío", nose: "Caja" };
-const TIPOS_MSG = { tapa: "caja con tapa", envio: "caja de envío", nose: "aún no lo sé" };
+const TIPOS = { tapa: "Kutija s poklopcem", envio: "Kutija za slanje", nose: "Kutija" };
+const TIPOS_MSG = { tapa: "kutija s poklopcem", envio: "kutija za slanje", nose: "još ne znam" };
+const BOJE = { kraft: "kraft", blanco: "bijela", negro: "crna" };
+const komada = (n) => (n % 10 === 1 && n % 100 !== 11 ? "komad" : "komada");
 
 function leer(form) {
   const f = new FormData(form);
@@ -182,30 +184,30 @@ function validar(form, d) {
   const okCant = Number.isFinite(d.cantidad) && d.cantidad >= 1;
   form.elements.cantidad.setAttribute("aria-invalid", okCant ? "false" : "true");
 
-  if (errores.length) return "Las medidas van en centímetros, entre 1 y 200.";
-  if (!okCant) return "Indica cuántas cajas necesitas, como mínimo una.";
+  if (errores.length) return "Mjere upišite u centimetrima, od 1 do 200.";
+  if (!okCant) return "Upišite koliko kutija trebate, najmanje jednu.";
   return "";
 }
 
 function extras(d) {
   const partes = [];
-  if (d.ventana) partes.push("ventana");
-  if (d.separadores) partes.push("separadores");
-  return partes.length ? "con " + partes.join(" y ") : "sin ventana";
+  if (d.ventana) partes.push("prozorom");
+  if (d.separadores) partes.push("pregradama");
+  return partes.length ? "s " + partes.join(" i ") : "bez prozora";
 }
 
 function mensaje(d) {
   const lineas = [
-    "Hola, Šeher Karton. Quería pedir presupuesto para esta caja:",
-    `Tipo: ${TIPOS_MSG[d.tipo]}`,
-    `Medidas interiores: ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`,
-    `Color: ${d.color}`,
-    `Ventana: ${d.ventana ? "sí" : "no"}`,
-    `Separadores: ${d.separadores ? "sí" : "no"}`,
-    `Cantidad: ${d.cantidad}`,
+    "Pozdrav, Šeher Karton. Zanima me ponuda za ovu kutiju:",
+    `Vrsta: ${TIPOS_MSG[d.tipo]}`,
+    `Unutrašnje mjere: ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`,
+    `Boja: ${BOJE[d.color]}`,
+    `Prozor: ${d.ventana ? "da" : "ne"}`,
+    `Pregrade: ${d.separadores ? "da" : "ne"}`,
+    `Količina: ${d.cantidad} ${komada(d.cantidad)}`,
   ];
-  if (d.contenido) lineas.push(`Contenido: ${d.contenido}`);
-  lineas.push("Gracias.");
+  if (d.contenido) lineas.push(`Sadržaj: ${d.contenido}`);
+  lineas.push("Hvala.");
   return lineas.join("\n");
 }
 
@@ -250,10 +252,9 @@ function prepararPresupuesto() {
     actual = d;
     dibujar(svg, d);
     $("#resumen-caja").textContent =
-      `${TIPOS[d.tipo]} de ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`;
-    const color = d.color.charAt(0).toUpperCase() + d.color.slice(1);
-    $("#resumen-nota").textContent =
-      `${color}, ${extras(d)}. ${d.cantidad} ${d.cantidad === 1 ? "unidad" : "unidades"}.`;
+      `${TIPOS[d.tipo]}, ${num.format(d.largo)} × ${num.format(d.ancho)} × ${num.format(d.alto)} cm`;
+    const boja = BOJE[d.color].charAt(0).toUpperCase() + BOJE[d.color].slice(1);
+    $("#resumen-nota").textContent = `${boja}, ${extras(d)}. ${d.cantidad} ${komada(d.cantidad)}.`;
 
     const wad = NEGOCIO.whatsapp.replace(/\D/g, "");
     if (wad) wa.href = `https://wa.me/${wad}?text=${encodeURIComponent(mensaje(d))}`;
@@ -280,20 +281,20 @@ function prepararPresupuesto() {
     if (bloquear(e)) return;
     const ok = await copiar(mensaje(actual));
     estado.textContent = ok
-      ? "Mensaje copiado. Pégalo en el chat de Messenger que se acaba de abrir."
-      : "No se pudo copiar automáticamente. Usa Copiar el mensaje o escríbenos las medidas en el chat.";
+      ? "Poruka je kopirana. Zalijepite je u Messenger chat koji se upravo otvorio."
+      : "Poruka se nije mogla kopirati. Kliknite Kopiraj poruku ili nam mjere napišite u chatu.";
   });
 
   $("#copiar").addEventListener("click", async () => {
     if (!actual) { error.hidden = false; return; }
     const ok = await copiar(mensaje(actual));
-    estado.textContent = ok ? "Mensaje copiado." : "Tu navegador no permite copiar. Selecciona el resumen y cópialo a mano.";
+    estado.textContent = ok ? "Poruka je kopirana." : "Vaš preglednik ne dozvoljava kopiranje. Označite sažetak i kopirajte ga ručno.";
   });
 
   actualizar();
 }
 
-/* ------------------------------------------------------------ cabecera */
+/* ------------------------------------------------------------ zaglavlje */
 
 function prepararCabecera() {
   const top = $("#top");

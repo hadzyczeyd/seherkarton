@@ -229,6 +229,7 @@ h2 {
 .hero__foto { justify-self: end; width: 100%; }
 .hero__foto img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 60%;
